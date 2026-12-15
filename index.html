@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joel Opoku Mintah UAV portfolio</title>
+<meta name="claude:search" content="A one-page engineering portfolio for a UAV engineer, built around a flight video of a three-aircraft fixed-wing drone swarm. It walks through the airframe design and CNC manufacture, a custom STM32H743 flight controller, a GPS-PPS-synchronised TDMA radio scheme, a Raspberry Pi ground control station, and flight testing. Black hero with the video, alternating black and dark grey sections with photos, a slot timing diagram and key figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0b;--ink:#ececec;--mute:#a3a3a3;--sky:#000000;--sky2:#1f1f1f;--line:#3a3a3a;--acc:#ff6a13}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,44px);margin-bottom:14px}h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}img{max-width:100%;display:block}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sky);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero .role{font-size:19px;color:#bdbdbd;margin:12px 0 20px}
+.hero p{color:#dcdcdc}
+.vid{border-radius:10px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.vid video{width:100%;display:block;aspect-ratio:16/9}
+.cap{font-size:14px;color:#a3a3a3;margin-top:10px}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
+nav a{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid var(--acc);padding:6px 0}
+nav a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Joel Opoku Mintah</h1>
+      <div class="role">UAV systems engineer · flight firmware, swarm communications, airframes</div>
+      <p>M.S. Mechatronics Engineering, New Mexico Tech (December 2026). B.Sc. Aerospace Engineering. Former GE Vernova intern.</p>
+      <p>For my master's thesis, sponsored by NIOSH, I designed, built and flew a three-aircraft fixed-wing swarm from the foam up: airframe, flight controller, firmware, radio link and ground station.</p>
+      <nav aria-label="Sections">
+        <a href="#airframe">Airframe</a><a href="#fc">Flight controller</a><a href="#tdma">Swarm link</a><a href="#gcs">Ground station</a><a href="#flight">Flight testing</a><a href="#skills">Skills</a>
+      </nav>
+    </div>
+    <div>
+      <div class="vid"><video id="v" controls playsinline preload="metadata" poster="media/poster.jpg"><source src="media/swarm_montage.mp4" type="video/mp4"></video></div>
+      <div class="cap">Build-to-flight montage, 5 min. Three-ship formation filmed from the leader's rear-facing camera, followers MAV 2 and MAV 3 tagged.</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.figs{background:var(--sky2);border-bottom:1px solid var(--line)}
+.figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}
+.fig b{display:block;font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-size:clamp(30px,4vw,42px);line-height:1;color:#fff}
+.fig span{font-size:14px;color:var(--mute)}
+</style>
+<section class="band figs" style="padding-block:28px">
+  <div class="wrap">
+    <div class="fig"><b>3</b><span>aircraft flown in formation</span></div>
+    <div class="fig"><b>1.2 m</b><span>flying-wing span, custom design</span></div>
+    <div class="fig"><b>200 Hz</b><span>attitude and speed control loop</span></div>
+    <div class="fig"><b>250 ms</b><span>TDMA slot, synced to GPS PPS</span></div>
+    <div class="fig"><b>0</b><span>packet collisions by construction</span></div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gal figure{margin:0}.gal img{border-radius:8px;aspect-ratio:4/3;object-fit:cover;width:100%;background:var(--sky2)}
+.gal figcaption{font-size:13.5px;color:var(--mute);margin-top:4px}
+ul.pts{padding-left:20px;margin:8px 0 0}ul.pts li{margin-bottom:6px;max-width:66ch}
+.k{color:var(--acc);font-weight:600}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="airframe">
+  <div class="wrap two">
+    <div>
+      <h2>A flying wing designed to be built in batches</h2>
+      <p>I had flown two 2 m platforms earlier. They flew well but were bulky to move in numbers and cramped for electronics. A swarm needs several identical aircraft, so I designed a compact 1.2 m flying wing around three goals: easy transport, a roomy electronics bay, and few parts so it can be made quickly.</p>
+      <ul class="pts">
+        <li>Modelled in CAD, then CNC-cut from foam board on a router, so every airframe comes off the same toolpath.</li>
+        <li>Elevon control with a pusher propeller; centre-body bay sized for the flight controller, GPS, two radios and battery.</li>
+      </ul>
+    </div>
+    <div class="gal">
+      <figure><img src="media/cad.jpg" alt="CAD render of the flying wing with pusher propeller" loading="lazy"><figcaption>CAD model</figcaption></figure>
+      <figure><img src="media/cnc_cut.jpg" alt="CNC router cutting the wing from foam board" loading="lazy"><figcaption>CNC cutting the wing</figcaption></figure>
+      <figure><img src="media/wing_machined.jpg" alt="Machined foam wing still in the stock board" loading="lazy"><figcaption>Machined airframe in the stock</figcaption></figure>
+      <figure><img src="media/wing_finished.jpg" alt="Finished flying wing" loading="lazy"><figcaption>Finished aircraft</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.alt{background:var(--sky2)}
+.fcimg img{border-radius:10px;width:100%}
+.stack3{display:grid;gap:14px;margin-top:14px}
+.card{border-left:3px solid var(--acc);padding:2px 0 2px 14px}
+.card p{margin:0;font-size:15.5px}
+</style>
+<section class="band alt" id="fc">
+  <div class="wrap two">
+    <div class="fcimg"><img src="media/flight_controller.jpg" alt="Flight controller board with STM32H743, BNO055 IMU, GPS, telemetry, barometer and SD logger labelled" loading="lazy"></div>
+    <div>
+      <h2>Flight controller and firmware written from scratch</h2>
+      <p>Each aircraft runs my own firmware on an STM32H743 (Arduino / STM32duino). I kept the code deliberately simple, because latency and determinism mattered more than features.</p>
+      <ul class="pts">
+        <li>Sensors: BNO055 IMU, GPS, BME280 barometer and MS4525 airspeed sensor, on split I²C buses so an IMU lock-up can't take out altitude. FlySky iBus RC, onboard SD logging of about 29 fields at 50 Hz.</li>
+        <li>Control chain: IMU → cascaded PID → elevon mixer → hardware-timer PWM. Flight modes FBWA, CRUISE and AUTO.</li>
+        <li>Cruise holds GPS ground speed rather than airspeed, so the aircraft make the same progress over the ground and stay together; airspeed stays as a stall floor.</li>
+        <li>First flight of the stabilisation chain on 19 October 2026. Roll oscillated at P = 1.0; cutting it to 0.25 gave clean flight.</li>
+      </ul>
+      <div class="stack3">
+        <div class="card"><h3>Peripheral conflicts, solved at the pin level</h3><p>SD card init remapped the IMU's I²C pins and froze it; the servo library fought the GPS timer. Fixed by moving the IMU to PB6/PB7 and driving servos directly from TIM1.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{margin:22px 0 8px}
+.tl .row{display:flex;height:64px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.slot{flex:1;position:relative;border-right:1px solid var(--line);background:var(--bg)}
+.slot:last-child{border-right:0}
+.slot i{position:absolute;top:0;bottom:0;left:20%;width:40%;background:#8a8a8a}
+.slot.g i{background:var(--acc)}
+.slot span{position:absolute;left:8px;bottom:6px;font-size:13px;font-weight:600;color:var(--ink);background:var(--bg);padding:0 4px;border-radius:3px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.legend{font-size:14px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:28px}
+.steps div{border-top:3px solid #6b6b6b;padding-top:10px}
+.steps div:last-child{border-color:var(--acc)}
+.steps p{font-size:15.5px}
+</style>
+<section class="band" id="tdma">
+  <div class="wrap">
+    <h2>A collision-free swarm link, clocked by GPS</h2>
+    <p>Every aircraft and the ground station share one radio channel, so they must take turns. Each one has two transparent-serial radios: one only transmits, one only listens, so a plane hears its neighbours all the time and transmits only in its own slot.</p>
+    <div class="tl" aria-label="One-second TDMA cycle with four 250 millisecond slots">
+      <div class="row">
+        <div class="slot"><i></i><span>MAV 1</span></div>
+        <div class="slot"><i></i><span>MAV 2</span></div>
+        <div class="slot"><i></i><span>MAV 3</span></div>
+        <div class="slot g"><i></i><span>GCS</span></div>
+      </div>
+      <div class="ticks"><span>PPS edge · 0 ms</span><span>250</span><span>500</span><span>750</span><span>1000 ms · next PPS</span></div>
+    </div>
+    <p class="legend">One cycle is exactly one GPS second. Each node may transmit only in the shaded window, 50 to 150 ms into its slot, which absorbs timing jitter and leaves room for the roughly 40 ms frame.</p>
+    <div class="steps">
+      <div><h3>Token ring, abandoned</h3><p>My first design passed a token around the swarm. In bench tests a single missed packet could stall the ring silently, so I dropped it.</p></div>
+      <div><h3>GPS PPS as the shared clock</h3><p>Every GPS module pulses at the same instant, so the pulse itself marks the start of each cycle. No token and no master node. Each board re-syncs every second, so its crystal drift (about 2.6 ms per second measured) doesn't matter.</p></div>
+      <div><h3>Validated on the bench</h3><p>Two boards logging their PPS interrupts to one PC landed on the same millisecond, pulse after pulse. That confirmed the assumption the whole scheme rests on.</p></div>
+      <div><h3>Truncated frames, fixed</h3><p>The radio splits packets on gaps between bytes, and the 1 kHz GPS interrupt was creating those gaps mid-frame. Pausing that interrupt and flushing the UART for each write gave clean, complete frames with zero drops.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="gcs">
+  <div class="wrap two">
+    <div>
+      <h2>A ground station that fits in a field bag</h2>
+      <p>The ground control station is a modular Python application running on a Raspberry Pi 5 with a portable touchscreen. It has its own transmit and receive radios and takes the fourth TDMA slot.</p>
+      <ul class="pts">
+        <li>Live map with every aircraft's position and track; per-aircraft panels for flight mode, arm state, position, altitude and speed.</li>
+        <li>Commands go up over the same radio link; a Set Home tap on the map sends the return-to-launch point to all aircraft.</li>
+        <li>Touch-friendly controls for use in the field.</li>
+      </ul>
+    </div>
+    <div class="gal">
+      <figure><img src="media/gcs_1.jpg" alt="Ground station screen with three aircraft telemetry panels and a map" loading="lazy"><figcaption>Three-aircraft telemetry view</figcaption></figure>
+      <figure><img src="media/gcs_2.jpg" alt="Ground station map showing aircraft tracks" loading="lazy"><figcaption>Live tracks on the map</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.flt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:center}
+.flt img{border-radius:10px;width:100%}
+.pub{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:8px}
+.pub p{margin:0;font-size:15.5px}
+@media(max-width:800px){.flt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="flight">
+  <div class="wrap flt">
+    <img src="media/field.jpg" alt="Flying wing on the ground at the test site before flight" loading="lazy">
+    <div>
+      <h2>From one aircraft to a three-ship formation</h2>
+      <p>Testing went in steps: single-aircraft stabilisation, then a two-aircraft swarm, then three. In the three-ship flight MAV 2 trailed off the leader's left wing and MAV 3 off the right, filmed by a rear-facing camera on the leader. That footage is in the video above.</p>
+      <p>The target application is inspection of open-pit mines, where a swarm can cover more ground per flight than a single aircraft.</p>
+      <div class="pub"><p><span class="k">Publication.</span> Extended abstract submitted to an AIAA conference on TDMA communication for fixed-wing drone swarms; full paper in preparation.</p></div>
+      <div class="pub"><p><span class="k">Next.</span> RTK GNSS (UM982 on the aircraft, UM980 base station) for tighter relative positioning.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sk{background:var(--sky);color:#fff;border-top:1px solid var(--line)}
+.sk .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:10px}
+.sk h3{color:#fff;font-size:18px}
+.sk p{color:#c8c8c8;font-size:15.5px;margin:0}
+.sk h2{color:#fff}
+footer{font-size:14px;color:#a3a3a3;margin-top:36px;border-top:1px solid rgba(255,255,255,.25);padding-top:16px}
+</style>
+<section class="band sk" id="skills">
+  <div class="wrap">
+    <h2>What I bring to a UAV team</h2>
+    <div class="grid">
+      <div><h3>Embedded firmware</h3><p>STM32 (H743), RP2040, Arduino/C++. Timers, interrupts, UART, I²C, SPI, PWM, SDMMC. Debugging at the pin and peripheral level.</p></div>
+      <div><h3>Guidance and control</h3><p>Cascaded PID attitude and speed loops, elevon mixing, flight-mode logic, gain tuning from flight data. ArduPilot on multirotors.</p></div>
+      <div><h3>Comms and swarming</h3><p>TDMA design, GPS PPS time sync, framed packet protocols with checksums, multi-radio telemetry.</p></div>
+      <div><h3>Airframes and fabrication</h3><p>Aerospace engineering background. CAD, CNC machining, 3D printing, laser cutting, composite layup.</p></div>
+      <div><h3>Software and robotics</h3><p>Python (PyQt, ground stations), ROS 2 and Gazebo, Raspberry Pi and Jetson companion computers.</p></div>
+    </div>
+    <footer>Joel Opoku Mintah · M.S. Mechatronics Engineering, New Mexico Tech</footer>
+  </div>
+</section>
+
+</body>
+</html>
