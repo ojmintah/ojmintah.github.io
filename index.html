@@ -76,12 +76,19 @@ nav a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 ul.pts{padding-left:20px;margin:8px 0 0}ul.pts li{margin-bottom:6px;max-width:66ch}
 .k{color:var(--acc);font-weight:600}
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.comp{margin-top:clamp(28px,4vw,48px)}
+.comp h3{font-size:24px;margin-bottom:8px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.cgrid figure{margin:0}.cgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.cgrid figure:last-child img{object-position:50% 35%}
+.cgrid figcaption{font-size:14px;color:var(--mute);margin-top:5px}
+@media(max-width:640px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="airframe">
   <div class="wrap two">
     <div>
       <h2>A flying wing designed to be built in batches</h2>
-      <p>Earlier 2 m platforms flew well but were bulky to move in numbers and cramped for electronics. A swarm needs several identical aircraft, so I designed a compact 1.2 m flying wing around three goals: easy transport, a roomy electronics bay, and few parts so it can be made quickly.</p>
+      <p>A swarm needs several identical aircraft, so I designed a compact 1.2 m flying wing around three goals: easy transport, a roomy electronics bay, and few parts so it can be made quickly. Off-the-shelf airframes were tried first, but most lacked room for my custom flight controller and the Raspberry Pi 5 planned for later. The first custom build was a molded composite airframe (shown below), but it came out heavier than intended and didn't fly well. Foam was also far quicker to produce: a complete foam airframe machines in under 2 hours, while a composite one needs 48 to 72 hours to fully cure. So the final airframe is CNC-machined foam.</p>
       <ul class="pts">
         <li>Modelled in Fusion 360, then CNC-cut from extruded polystyrene (XPS) foam board on a router, so every airframe comes off the same toolpath.</li>
       </ul>
@@ -91,6 +98,18 @@ ul.pts{padding-left:20px;margin:8px 0 0}ul.pts li{margin-bottom:6px;max-width:66
       <figure><img src="media/cnc_cut.jpg" alt="CNC router cutting the wing from foam board" loading="lazy"><figcaption>CNC cutting the wing</figcaption></figure>
       <figure><img src="media/wing_machined.jpg" alt="Machined foam wing still in the stock board" loading="lazy"><figcaption>Machined airframe in the stock</figcaption></figure>
       <figure><img src="media/wing_finished.jpg" alt="Finished flying wing" loading="lazy"><figcaption>Finished aircraft</figcaption></figure>
+    </div>
+  </div>
+  <div class="wrap comp">
+    <h3>First build: composite airframe</h3>
+    <p>Before the foam version, I took the design through a full composite process: CNC-machined plug, finished and polished, a mold taken from the plug, and parts molded and assembled into a complete airframe.</p>
+    <div class="cgrid">
+        <figure><img src="media/comp_1_plug_machining.jpg" alt="CNC router machining the wing plug" loading="lazy"><figcaption><b>1.</b> Machining the wing plug</figcaption></figure>
+        <figure><img src="media/comp_2_plug_finishing.jpg" alt="Wing plug being primed and sanded" loading="lazy"><figcaption><b>2.</b> Priming and sanding the plug</figcaption></figure>
+        <figure><img src="media/comp_3_plug_finished.jpg" alt="Polished wing plug ready for molding" loading="lazy"><figcaption><b>3.</b> Finished plug</figcaption></figure>
+        <figure><img src="media/comp_4_mold.jpg" alt="Finished wing mold" loading="lazy"><figcaption><b>4.</b> Finished mold</figcaption></figure>
+        <figure><img src="media/comp_5_cast_part.jpg" alt="Molded composite wing part" loading="lazy"><figcaption><b>5.</b> Molded wing part</figcaption></figure>
+        <figure><img src="media/comp_6_full_plane.jpg" alt="Joel holding the assembled black composite flying wing" loading="lazy"><figcaption><b>6.</b> Assembled composite airframe</figcaption></figure>
     </div>
   </div>
 </section>
@@ -218,11 +237,9 @@ footer{font-size:14px;color:#a3a3a3;margin-top:20px;border-top:1px solid rgba(25
   <div class="wrap">
     <h2>What I bring to a UAV team</h2>
     <div class="grid">
-      <div><h3>Embedded firmware</h3><p>STM32 (H743), RP2040, Arduino/C++. Timers, interrupts, UART, I²C, SPI, PWM, SDMMC. Debugging at the pin and peripheral level.</p></div>
-      <div><h3>Guidance and control</h3><p>Cascaded PID attitude and speed loops, elevon mixing, flight-mode logic, gain tuning from flight data. ArduPilot on multirotors.</p></div>
-      <div><h3>Comms and swarming</h3><p>TDMA design, GPS PPS time sync, framed packet protocols with checksums, multi-radio telemetry.</p></div>
-      <div><h3>Airframes and fabrication</h3><p>Aerospace engineering background. CAD, CNC machining, 3D printing, laser cutting, composite layup.</p></div>
-      <div><h3>Software and robotics</h3><p>Python (PyQt, ground stations), ROS 2 and Gazebo, Raspberry Pi and Jetson companion computers.</p></div>
+      <div><h3>Embedded firmware</h3><p>Bare-metal STM32 programming in C: timers, ISRs, UART, I²C and SPI. Arduino, Python, and general UAV avionics.</p></div>
+      <div><h3>Guidance and control</h3><p>Developing and tuning controllers on real hardware, implementing Kalman filters, flight testing, and ArduPilot.</p></div>
+      <div><h3>Airframes and fabrication</h3><p>UAV design, CAD/CAM in Autodesk Fusion, and CNC machining. Carbon and glass fibre composite parts, from plug design through mold making to molding and finishing.</p></div>
     </div>
     <p class="ack"><b>Acknowledgements.</b> Special thanks to Farouk Abdullahi, Samuel Maimako and Kofi Mensah for their constant help through tuning and flight testing, and to Dr. Mostafa Hassanalian for his mentorship and supervision.</p>
     <footer>Joel Opoku Mintah · M.S. Mechatronics Engineering, New Mexico Tech</footer>
