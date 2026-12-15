@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joel Opoku Mintah UAV portfolio</title>
-<meta name="claude:search" content="A one-page engineering portfolio for a UAV engineer, built around a flight video of a three-aircraft fixed-wing drone swarm. It walks through the airframe design and CNC manufacture, a custom STM32H743 flight controller, a GPS-PPS-synchronised TDMA radio scheme, a Raspberry Pi ground control station, and flight testing. Black hero with the video, alternating black and dark grey sections with photos, a slot timing diagram and key figures.">
+<meta name="claude:search" content="A one-page engineering portfolio for a UAV engineer, built around a flight video of a three-aircraft fixed-wing drone swarm. It walks through the airframe design and CNC manufacture, a custom STM32H743 flight controller with a cascaded P-PID control library, a GPS-PPS-synchronised TDMA radio scheme, a Raspberry Pi ground control station, and flight testing. Black hero with the video, alternating black and dark grey sections with photos, a slot timing diagram and key figures.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -39,9 +39,9 @@ nav a:focus-visible{outline:2px solid #fff;outline-offset:3px}
   <div class="wrap">
     <div>
       <h1>Joel Opoku Mintah</h1>
-      <div class="role">UAV systems engineer · flight firmware, swarm communications, airframes</div>
+      <div class="role">Robotics engineer · UAVs, flight firmware, swarm coordination, state estimation</div>
       <p>M.S. Mechatronics Engineering, New Mexico Tech (December 2026). B.Sc. Aerospace Engineering. Former GE Vernova intern.</p>
-      <p>For my master's thesis, sponsored by NIOSH, I designed, built and flew a three-aircraft fixed-wing swarm from the foam up: airframe, flight controller, firmware, radio link and ground station.</p>
+      <p>For my master's thesis, I designed, built and flew a three-aircraft fixed-wing swarm from the foam up: airframe, flight controller, firmware, radio link and ground station.</p>
       <nav aria-label="Sections">
         <a href="#airframe">Airframe</a><a href="#fc">Flight controller</a><a href="#tdma">Swarm link</a><a href="#gcs">Ground station</a><a href="#flight">Flight testing</a><a href="#skills">Skills</a>
       </nav>
@@ -65,7 +65,6 @@ nav a:focus-visible{outline:2px solid #fff;outline-offset:3px}
     <div class="fig"><b>1.2 m</b><span>flying-wing span, custom design</span></div>
     <div class="fig"><b>200 Hz</b><span>attitude and speed control loop</span></div>
     <div class="fig"><b>250 ms</b><span>TDMA slot, synced to GPS PPS</span></div>
-    <div class="fig"><b>0</b><span>packet collisions by construction</span></div>
   </div>
 </section>
 
@@ -82,10 +81,9 @@ ul.pts{padding-left:20px;margin:8px 0 0}ul.pts li{margin-bottom:6px;max-width:66
   <div class="wrap two">
     <div>
       <h2>A flying wing designed to be built in batches</h2>
-      <p>I had flown two 2 m platforms earlier. They flew well but were bulky to move in numbers and cramped for electronics. A swarm needs several identical aircraft, so I designed a compact 1.2 m flying wing around three goals: easy transport, a roomy electronics bay, and few parts so it can be made quickly.</p>
+      <p>Earlier 2 m platforms flew well but were bulky to move in numbers and cramped for electronics. A swarm needs several identical aircraft, so I designed a compact 1.2 m flying wing around three goals: easy transport, a roomy electronics bay, and few parts so it can be made quickly.</p>
       <ul class="pts">
-        <li>Modelled in CAD, then CNC-cut from foam board on a router, so every airframe comes off the same toolpath.</li>
-        <li>Elevon control with a pusher propeller; centre-body bay sized for the flight controller, GPS, two radios and battery.</li>
+        <li>Modelled in Fusion 360, then CNC-cut from extruded polystyrene (XPS) foam board on a router, so every airframe comes off the same toolpath.</li>
       </ul>
     </div>
     <div class="gal">
@@ -100,25 +98,33 @@ ul.pts{padding-left:20px;margin:8px 0 0}ul.pts li{margin-bottom:6px;max-width:66
 <style>
 .alt{background:var(--sky2)}
 .fcimg img{border-radius:10px;width:100%}
-.stack3{display:grid;gap:14px;margin-top:14px}
-.card{border-left:3px solid var(--acc);padding:2px 0 2px 14px}
-.card p{margin:0;font-size:15.5px}
+</style>
+<style>
+.ctl{margin-top:clamp(24px,3vw,40px)}
+.ctl figure{margin:0}
+.ctl .scroll{border:1px solid var(--line);border-radius:10px;background:#161616;padding:12px}
+.ctl img{min-width:640px;width:100%;max-width:none}
+.ctl figcaption{font-size:14.5px;color:var(--mute);margin-top:10px;max-width:90ch}
 </style>
 <section class="band alt" id="fc">
-  <div class="wrap two">
-    <div class="fcimg"><img src="media/flight_controller.jpg" alt="Flight controller board with STM32H743, BNO055 IMU, GPS, telemetry, barometer and SD logger labelled" loading="lazy"></div>
-    <div>
-      <h2>Flight controller and firmware written from scratch</h2>
-      <p>Each aircraft runs my own firmware on an STM32H743 (Arduino / STM32duino). I kept the code deliberately simple, because latency and determinism mattered more than features.</p>
-      <ul class="pts">
-        <li>Sensors: BNO055 IMU, GPS, BME280 barometer and MS4525 airspeed sensor, on split I²C buses so an IMU lock-up can't take out altitude. FlySky iBus RC, onboard SD logging of about 29 fields at 50 Hz.</li>
-        <li>Control chain: IMU → cascaded PID → elevon mixer → hardware-timer PWM. Flight modes FBWA, CRUISE and AUTO.</li>
-        <li>Cruise holds GPS ground speed rather than airspeed, so the aircraft make the same progress over the ground and stay together; airspeed stays as a stall floor.</li>
-        <li>First flight of the stabilisation chain on 19 October 2026. Roll oscillated at P = 1.0; cutting it to 0.25 gave clean flight.</li>
-      </ul>
-      <div class="stack3">
-        <div class="card"><h3>Peripheral conflicts, solved at the pin level</h3><p>SD card init remapped the IMU's I²C pins and froze it; the servo library fought the GPS timer. Fixed by moving the IMU to PB6/PB7 and driving servos directly from TIM1.</p></div>
+  <div class="wrap">
+    <div class="two">
+      <div class="fcimg"><img src="media/flight_controller.jpg" alt="Flight controller board with STM32H743, BNO055 IMU, GPS, telemetry, barometer and SD logger labelled" loading="lazy"></div>
+      <div>
+        <h2>Flight controller and firmware</h2>
+        <p>Each aircraft runs a custom firmware on an STM32H743 (Arduino / STM32duino). The code was kept modular and simple because latency and determinism mattered most.</p>
+        <ul class="pts">
+          <li><b>Sensors:</b> BNO055 IMU, GPS, BME280 barometer and MS4525 airspeed sensor. The BME280 and MS4525 share a common I²C bus, while the BNO055 has its own dedicated I²C channel. The GPS is an Adafruit Ultimate GPS v3, connected to the flight controller over UART, and a FlySky RC receiver configured for iBus is on a second UART. The board is the FK743M2-IIT6 variant of the STM32H743IIT6 development board; its onboard SD card slot made data logging convenient.</li>
+          <li><b>Control chain:</b> I wrote a configurable cascaded P-PID controller library for this work: a proportional outer loop whose output feeds an inner PID loop. The cascade was driven by the need to control pitch and roll rates inside the attitude controller. Because the structure is so configurable, it was used beyond attitude control, including for cruise speed control. What makes this possible is a binary feedback gain on both the outer and inner loops, which switches each loop between open loop (0) and closed loop (1). For the cruise controller, the outer loop's feedback gain was set to 0 and its P gain to 1, so the outer loop passes the setpoint straight through and the P-PID reduces to a standard PID.</li>
+          <li><b>Flight modes:</b> FBWA, CRUISE and AUTO.</li>
+        </ul>
       </div>
+    </div>
+    <div class="ctl">
+      <figure>
+        <div class="scroll"><img src="media/p_pid_diagram.svg" alt="Block diagram: setpoint into an outer P loop with saturation, feeding an inner PID loop with saturation, then system dynamics, sensors and a state estimator. Feedback returns to each loop through a gain Kf that is 0 for open loop or 1 for closed loop." loading="lazy"></div>
+        <figcaption>Cascaded P-PID controller. Each loop's feedback gain (Kf) switches it between open (0) and closed (1). For cruise speed control, Kf outer = 0 and the outer Kp = 1, so the setpoint passes straight to the inner PID.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -191,10 +197,10 @@ ul.pts{padding-left:20px;margin:8px 0 0}ul.pts li{margin-bottom:6px;max-width:66
     <img src="media/field.jpg" alt="Flying wing on the ground at the test site before flight" loading="lazy">
     <div>
       <h2>From one aircraft to a three-ship formation</h2>
-      <p>Testing went in steps: single-aircraft stabilisation, then a two-aircraft swarm, then three. In the three-ship flight MAV 2 trailed off the leader's left wing and MAV 3 off the right, filmed by a rear-facing camera on the leader. That footage is in the video above.</p>
-      <p>The target application is inspection of open-pit mines, where a swarm can cover more ground per flight than a single aircraft.</p>
+      <p>Testing went in steps: single-aircraft stabilisation, then a loiter test, then tuning the cruise speed controller, then a two-aircraft swarm, and finally three. In the three-ship flight MAV 2 trailed off the leader's left wing and MAV 3 off the right, filmed by a rear-facing camera on the leader. That footage is in the video above.</p>
+      <p>The target application is open-pit mine inspection, where a swarm covers more ground per flight than a single aircraft. Flying inside a working mine wasn't possible because of safety and permit requirements, so a leader-follower test stood in for it. That test checked every capability the mission depends on: each aircraft broadcasting its own state, receiving its neighbours', staying in contact with the ground station, and navigating autonomously. The same approach carries over to search and rescue, where fixed-wing swarms can sweep wide areas quickly.</p>
       <div class="pub"><p><span class="k">Publication.</span> Extended abstract submitted to an AIAA conference on TDMA communication for fixed-wing drone swarms; full paper in preparation.</p></div>
-      <div class="pub"><p><span class="k">Next.</span> RTK GNSS (UM982 on the aircraft, UM980 base station) for tighter relative positioning.</p></div>
+      <div class="pub"><p><span class="k">Future work.</span> Improve the state-estimation algorithm, and add a Raspberry Pi companion computer to each aircraft as an onboard AI layer, moving toward a truly decentralised, autonomous swarm.</p></div>
     </div>
   </div>
 </section>
@@ -205,7 +211,8 @@ ul.pts{padding-left:20px;margin:8px 0 0}ul.pts li{margin-bottom:6px;max-width:66
 .sk h3{color:#fff;font-size:18px}
 .sk p{color:#c8c8c8;font-size:15.5px;margin:0}
 .sk h2{color:#fff}
-footer{font-size:14px;color:#a3a3a3;margin-top:36px;border-top:1px solid rgba(255,255,255,.25);padding-top:16px}
+.ack{color:#c8c8c8;font-size:15.5px;margin-top:36px;max-width:90ch}
+footer{font-size:14px;color:#a3a3a3;margin-top:20px;border-top:1px solid rgba(255,255,255,.25);padding-top:16px}
 </style>
 <section class="band sk" id="skills">
   <div class="wrap">
@@ -217,6 +224,7 @@ footer{font-size:14px;color:#a3a3a3;margin-top:36px;border-top:1px solid rgba(25
       <div><h3>Airframes and fabrication</h3><p>Aerospace engineering background. CAD, CNC machining, 3D printing, laser cutting, composite layup.</p></div>
       <div><h3>Software and robotics</h3><p>Python (PyQt, ground stations), ROS 2 and Gazebo, Raspberry Pi and Jetson companion computers.</p></div>
     </div>
+    <p class="ack"><b>Acknowledgements.</b> Special thanks to Farouk Abdullahi, Samuel Maimako and Kofi Mensah for their constant help through tuning and flight testing, and to Dr. Mostafa Hassanalian for his mentorship and supervision.</p>
     <footer>Joel Opoku Mintah · M.S. Mechatronics Engineering, New Mexico Tech</footer>
   </div>
 </section>
