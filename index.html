@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joel Opoku Mintah UAV portfolio</title>
-<meta name="claude:search" content="A one-page engineering portfolio for a UAV engineer, built around a flight video of a three-aircraft fixed-wing drone swarm. It walks through the airframe design and CNC manufacture, a custom STM32H743 flight controller with a cascaded P-PID control library, a GPS-PPS-synchronised TDMA radio scheme, a Raspberry Pi ground control station, and flight testing. Black hero with the video, alternating black and dark grey sections with photos, a slot timing diagram and key figures.">
+<meta name="claude:search" content="A robotics engineering portfolio with a featured project: a three-aircraft fixed-wing drone swarm for distributed inspection, opening with a flight video. The project walks through the airframe design and CNC manufacture, a custom STM32H743 flight controller with a cascaded P-PID control library, a GPS-PPS-synchronised TDMA radio scheme, a Raspberry Pi ground control station, and flight testing. Black hero with the video, alternating black and dark grey sections with photos, a slot timing diagram and key figures.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -41,17 +41,49 @@ nav a:focus-visible{outline:2px solid #fff;outline-offset:3px}
       <h1>Joel Opoku Mintah</h1>
       <div class="role">Robotics engineer · UAVs, flight firmware, swarm coordination, state estimation</div>
       <p>M.S. Mechatronics Engineering, New Mexico Tech (December 2026). B.Sc. Aerospace Engineering. Former GE Vernova intern.</p>
-      <p>For my master's thesis, I designed, built and flew a three-aircraft fixed-wing swarm from the foam up: airframe, flight controller, firmware, radio link and ground station.</p>
-      <nav aria-label="Sections">
-        <a href="#airframe">Airframe</a><a href="#fc">Flight controller</a><a href="#tdma">Swarm link</a><a href="#gcs">Ground station</a><a href="#flight">Flight testing</a><a href="#skills">Skills</a>
+      <p>I build UAVs end to end: airframes, flight firmware, radio links and ground stations, then take them out and fly them.</p>
+      <nav aria-label="Page">
+        <a href="#projects">Projects</a><a href="#skills">Skills</a>
       </nav>
     </div>
     <div>
       <div class="vid"><video id="v" controls playsinline preload="metadata" poster="media/poster.jpg"><source src="media/swarm_montage.mp4" type="video/mp4"></video></div>
-      <div class="cap">Build-to-flight montage, 5 min. Three-ship formation filmed from the leader's rear-facing camera, followers MAV 2 and MAV 3 tagged.</div>
+      <div class="cap">Featured project: Fixed-Wing UAV Swarm for Distributed Open-Pit Mine Inspection. Build-to-flight montage, 5 min; three-ship formation filmed from the leader's rear-facing camera, followers MAV 2 and MAV 3 tagged.</div>
     </div>
   </div>
 </header>
+
+<style>
+.proj{border-bottom:1px solid var(--line)}
+.proj .lbl{font-size:15px;color:var(--acc);font-weight:600;margin-bottom:10px}
+.proj h2{font-size:clamp(30px,4.4vw,46px);max-width:22ch;margin-bottom:16px}
+.proj .ov{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,4vw,48px);align-items:start}
+.proj .meta{border-left:3px solid var(--acc);padding-left:16px;font-size:15.5px}
+.proj .meta p{margin-bottom:10px}.proj .meta b{display:block;color:var(--ink)}.proj .meta span{color:var(--mute)}
+.pnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px}
+.pnav a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--acc);padding:6px 0}
+@media(max-width:800px){.proj .ov{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band proj" id="projects">
+  <div class="wrap">
+    <div class="lbl">Project</div>
+    <h2>Fixed-Wing UAV Swarm for Distributed Open-Pit Mine Inspection</h2>
+    <div class="ov">
+      <div>
+        <p>Open-pit mines span areas that a single inspection drone struggles to cover in one flight. This project builds a swarm of custom fixed-wing UAVs that share their state over a common radio link and fly together, so the inspection work can be spread across several aircraft. For my master's thesis I designed and built every layer: the airframe, flight controller and firmware, swarm radio link and ground control station.</p>
+        <p>Flying inside a working mine wasn't possible because of safety and permit requirements. Instead, a follow-me (leader-follower) test exercised what the mission depends on: each aircraft broadcasting its own state and receiving its neighbours', staying in contact with the ground station, and navigating autonomously on the custom controllers.</p>
+      </div>
+      <div class="meta">
+        <p><b>Context</b><span>Master's thesis, New Mexico Tech</span></p>
+        <p><b>Scope</b><span>Airframe, flight firmware, swarm link, ground station, flight testing</span></p>
+        <p><b>Status</b><span>Three-aircraft formation flown in a follow-me test</span></p>
+      </div>
+    </div>
+    <nav class="pnav" aria-label="Project sections">
+      <a href="#airframe">Airframe</a><a href="#fc">Flight controller</a><a href="#tdma">Swarm link</a><a href="#gcs">Ground station</a><a href="#flight">Flight testing</a>
+    </nav>
+  </div>
+</section>
 
 <style>
 .figs{background:var(--sky2);border-bottom:1px solid var(--line)}
@@ -217,7 +249,7 @@ ul.pts{padding-left:20px;margin:8px 0 0}ul.pts li{margin-bottom:6px;max-width:66
     <div>
       <h2>From one aircraft to a three-ship formation</h2>
       <p>Testing went in steps: single-aircraft stabilisation, then a loiter test, then tuning the cruise speed controller, then a two-aircraft swarm, and finally three. In the three-ship flight MAV 2 trailed off the leader's left wing and MAV 3 off the right, filmed by a rear-facing camera on the leader. That footage is in the video above.</p>
-      <p>The target application is open-pit mine inspection, where a swarm covers more ground per flight than a single aircraft. Flying inside a working mine wasn't possible because of safety and permit requirements, so a leader-follower test stood in for it. That test checked every capability the mission depends on: each aircraft broadcasting its own state, receiving its neighbours', staying in contact with the ground station, and navigating autonomously. The same approach carries over to search and rescue, where fixed-wing swarms can sweep wide areas quickly.</p>
+      <p>Beyond mine inspection, the same approach carries over to search and rescue, where fixed-wing swarms can sweep wide areas quickly.</p>
       <div class="pub"><p><span class="k">Publication.</span> Extended abstract submitted to an AIAA conference on TDMA communication for fixed-wing drone swarms; full paper in preparation.</p></div>
       <div class="pub"><p><span class="k">Future work.</span> Improve the state-estimation algorithm, and add a Raspberry Pi companion computer to each aircraft as an onboard AI layer, moving toward a truly decentralised, autonomous swarm.</p></div>
     </div>
